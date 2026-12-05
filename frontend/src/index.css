@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+}
+
+/* Ambient aurora mesh canvas */
+.bg-aurora-canvas {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(236, 72, 153, 0.07) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.07) 0px, transparent 50%);
+}
+
+.dark .bg-aurora-canvas {
+  background-color: #030712;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.1) 0px, transparent 50%);
+}
+
+/* Subtle dot-grid surface pattern for hero/auth showcases */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Smooth animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* React Big Calendar customizations for light & dark mode */
+.rbc-calendar {
+  font-family: "Inter", system-ui, sans-serif;
+  min-height: 620px;
+}
+
+.rbc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem !important;
+}
+
+.rbc-toolbar .rbc-toolbar-label {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.rbc-toolbar button {
+  border-radius: 0.65rem !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.42rem 0.85rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  background-color: #ffffff !important;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.rbc-toolbar button:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.rbc-toolbar button.rbc-active {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35) !important;
+}
+
+.rbc-month-view {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.rbc-header {
+  padding: 0.65rem 0.35rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  background-color: #f8fafc;
+  border-color: #e2e8f0 !important;
+}
+
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view,
+.rbc-day-bg,
+.rbc-month-row,
+.rbc-time-header,
+.rbc-time-content,
+.rbc-timeslot-group,
+.rbc-time-slot {
+  border-color: #e2e8f0 !important;
+}
+
+.rbc-off-range-bg {
+  background-color: #f8fafc !important;
+}
+
+.rbc-today {
+  background-color: rgba(79, 70, 229, 0.06) !important;
+}
+
+.rbc-date-cell {
+  padding: 4px 8px !important;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.rbc-now .rbc-button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.rbc-event {
+  border-radius: 0.45rem !important;
+  padding: 2px 7px !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.rbc-current-time-indicator {
+  background-color: #f43f5e !important;
+  height: 2px !important;
+}
+
+/* Dark theme overrides for react-big-calendar */
+.dark .rbc-toolbar .rbc-toolbar-label {
+  color: #f8fafc;
+}
+
+.dark .rbc-toolbar button {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .rbc-toolbar button:hover {
+  background-color: #334155 !important;
+}
+
+.dark .rbc-toolbar button.rbc-active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.dark .rbc-header {
+  background-color: #0f172a;
+  color: #94a3b8;
+  border-color: #1e293b !important;
+}
+
+.dark .rbc-month-view,
+.dark .rbc-time-view,
+.dark .rbc-agenda-view,
+.dark .rbc-day-bg,
+.dark .rbc-month-row,
+.dark .rbc-time-header,
+.dark .rbc-time-content,
+.dark .rbc-timeslot-group,
+.dark .rbc-time-slot,
+.dark .rbc-day-slot .rbc-time-slot {
+  border-color: #1e293b !important;
+}
+
+.dark .rbc-off-range-bg {
+  background-color: #090e1a !important;
+}
+
+.dark .rbc-off-range .rbc-button-link {
+  color: #475569;
+}
+
+.dark .rbc-today {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+.dark .rbc-date-cell,
+.dark .rbc-time-gutter .rbc-label {
+  color: #cbd5e1;
+}
+
+.dark .rbc-show-more {
+  color: #818cf8 !important;
+  background: transparent !important;
+}
